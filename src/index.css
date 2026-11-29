@@ -1,0 +1,291 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #fff;
+  color: #222;
+  font-family: Arial, "Meiryo", sans-serif;
+  font-size: 11px;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: 11px;
+}
+
+/* Main page */
+
+.dashboard {
+  width: min(90vw,900px);
+  aspect-radio:1/1;
+  margin:0 auto;
+  padding:10px;
+  background:#fff;
+  border:1px solid #ddd;
+  overflow:auto;
+}
+
+.dashboard-content {
+  width: 100%;
+  max-width: none;
+}
+
+/* Top revision block */
+
+.revision-panel {
+  width: 100%;
+  padding: 10px 12px;
+  background: #fff2cc;
+  border-radius: 3px;
+  color: #594516;
+}
+
+.revision-notice-title {
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.revision-notice {
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.revision-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.revision-label {
+  white-space: nowrap;
+}
+
+.revision-select {
+  height: 23px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  background: #fff;
+  padding: 2px 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-button {
+  height: 23px;
+  padding: 0 7px;
+  white-space: nowrap;
+  font-size: 9px;
+  color: #999;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: #f7f7f7;
+}
+
+.applicable-period {
+  margin-top: 5px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eadcae;
+}
+
+.applicable-period strong {
+  font-weight: bold;
+}
+
+/* Copy section */
+
+.copy-section {
+  margin-top: 7px;
+}
+
+.copy-title {
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.copy-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.copy-label {
+  white-space: nowrap;
+  width: 64px;
+}
+
+.copy-select {
+  width: 165px;
+  height: 23px;
+  padding: 2px 5px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.date-input {
+  width: 130px;
+  min-width: 0;
+  height: 23px;
+  padding: 2px 4px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.copy-button {
+  height: 23px;
+  padding: 0 9px;
+  border: 1px solid #8bb5ee;
+  border-radius: 3px;
+  background: #f5f9ff;
+  color: #2673d9;
+  cursor: pointer;
+}
+
+.copy-button:disabled {
+  color: #aaa;
+  background: #f5f5f5;
+  border-color: #ccc;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #d93025;
+  font-size: 10px;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+
+.copy-description {
+  color: #888;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+/* Fee details */
+
+.fee-panel {
+  width: 100%;
+  margin-top: 23px;
+  padding: 12px 14px 6px;
+  border: 1px solid #e0e0e0;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.affiliation-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding-left: 10px;
+}
+
+.affiliation-select {
+  width: 75px;
+  height: 25px;
+  padding: 2px 5px;
+  border: 1px solid #8bb5ee;
+  border-radius: 3px;
+  background: #fff;
+}
+
+/* Fee table */
+
+.fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.fee-table th,
+.fee-table td {
+  border: 1px solid #dce1e8;
+  padding: 4px 5px;
+  height: 21px;
+}
+
+.fee-table th {
+  font-weight: bold;
+  text-align: center;
+  background: #fff;
+}
+
+.fee-table td {
+  text-align: right;
+}
+
+.fee-table th:first-child,
+.fee-table td:first-child {
+  width: 32px;
+  text-align: center;
+}
+
+.fee-table th:nth-child(2) {
+  width: 90px;
+}
+
+.fee-table th:nth-child(3) {
+  width: 89px;
+}
+
+.fee-table th:nth-child(4) {
+  width: 89px;
+}
+
+.fee-table th:nth-child(5) {
+  width: 75px;
+}
+
+/* Bottom buttons */
+
+.fee-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 11px;
+  padding: 0 9px;
+}
+
+.fee-actions-right {
+  display: flex;
+  gap: 8px;
+}
+
+.action-button {
+  padding: 3px 9px;
+  border: 1px solid #0866e8;
+  border-radius: 3px;
+  background: #0875f9;
+  color: #fff;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.action-button:hover {
+  background: #005fd5;
+}
+
+/* Small screens */
+
+@media (max-width: 400px) {
+  .copy-row {
+    flex-wrap: wrap;
+  }
+
+  .date-input {
+    width: 105px;
+  }
+
+  .fee-panel {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+}
