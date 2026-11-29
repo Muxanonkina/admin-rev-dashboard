@@ -1,10 +1,11 @@
-import type { Revision } from "../types/revision";
+import type { Revision, RevisionId } from "../types/revision";
 
 interface RevisionSelectorProps {
   revisions: Revision[];
   selectedRevision: Revision;
   onRevisionChange: (revision: Revision) => void;
 }
+
 
 function RevisionSelector({
   revisions,
@@ -30,13 +31,15 @@ function RevisionSelector({
           className="revision-select"
           value={selectedRevision.id}
           onChange={(event) => {
-            const revision = revisions.find(
-              (item) => item.id === Number(event.target.value)
-            );
+            const selectedId = Number(event.target.value) as RevisionId;
 
-            if (revision) {
-              onRevisionChange(revision);
-            }
+const revision = revisions.find(
+  (item) => item.id === selectedId
+);
+
+if (revision) {
+  onRevisionChange(revision);
+}
           }}
         >
           {revisions.map((revision) => (

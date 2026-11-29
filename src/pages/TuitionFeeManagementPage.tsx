@@ -3,8 +3,12 @@ import { useState } from "react";
 import RevisionSelector from "../components/RevisionSelector";
 import RevisionCopyForm from "../components/RevisionCopyForm";
 
-import type { Revision,RevisionId } from "../types/revision";
-
+import type {
+  Revision,
+  RevisionId,
+  RegularClassId,
+  FeeDetail,
+} from "../types/revision";
 const revisions: Revision[] = [
   {
     id: 1 as RevisionId,
@@ -19,11 +23,60 @@ const revisions: Revision[] = [
     validUntil: null,
   },
 ];
+// Mock tuition fee details for demonstration purposes.
+const feeDetails: FeeDetail[] = [
+  // Revision 1
+  {
+    id: 1,
+    revisionId: 1 as RevisionId,
+    regularClassId: 101 as RegularClassId,
+    times: 1,
+    tuitionFee: 7480,
+    specialFee1: 3740,
+    specialFee2: 5900,
+    suspensionFee: 2200,
+  },
+  {
+    id: 2,
+    revisionId: 1 as RevisionId,
+    regularClassId: 101 as RegularClassId,
+    times: 2,
+    tuitionFee: 9680,
+    specialFee1: 7480,
+    specialFee2: 7700,
+    suspensionFee: 2200,
+  },
+
+  // Revision 2
+  {
+    id: 3,
+    revisionId: 2 as RevisionId,
+    regularClassId: 101 as RegularClassId,
+    times: 1,
+    tuitionFee: 7980,
+    specialFee1: 3940,
+    specialFee2: 6100,
+    suspensionFee: 2300,
+  },
+  {
+    id: 4,
+    revisionId: 2 as RevisionId,
+    regularClassId: 101 as RegularClassId,
+    times: 2,
+    tuitionFee: 9980,
+    specialFee1: 7680,
+    specialFee2: 7900,
+    suspensionFee: 2300,
+  },
+];
 
 function TuitionFeeManagementPage() {
   const [selectedRevision, setSelectedRevision] = useState<Revision>(
     revisions[1],
   );
+  const selectedFeeDetails = feeDetails.filter(
+  (detail) => detail.revisionId === selectedRevision.id
+);
 
   return (
     <main className="dashboard">
@@ -58,30 +111,16 @@ function TuitionFeeManagementPage() {
     </thead>
 
     <tbody>
-      <tr>
-        <td>1</td>
-        <td>7,480</td>
-        <td>3,740</td>
-        <td>5,900</td>
-        <td>2,200</td>
-      </tr>
-
-      <tr>
-        <td>2</td>
-        <td>9,680</td>
-        <td>7,480</td>
-        <td>7,700</td>
-        <td>2,200</td>
-      </tr>
-
-      <tr>
-        <td>3</td>
-        <td>11,550</td>
-        <td>7,480</td>
-        <td>9,240</td>
-        <td>2,200</td>
-      </tr>
-    </tbody>
+  {selectedFeeDetails.map((detail) => (
+    <tr key={detail.id}>
+      <td>{detail.times}</td>
+      <td>{detail.tuitionFee.toLocaleString()}</td>
+      <td>{detail.specialFee1.toLocaleString()}</td>
+      <td>{detail.specialFee2.toLocaleString()}</td>
+      <td>{detail.suspensionFee.toLocaleString()}</td>
+    </tr>
+  ))}
+</tbody>
   </table>
 
   <div className="fee-actions">
