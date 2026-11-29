@@ -3,17 +3,17 @@ import { useState } from "react";
 import RevisionSelector from "../components/RevisionSelector";
 import RevisionCopyForm from "../components/RevisionCopyForm";
 
-import type { Revision } from "../types/revision";
+import type { Revision,RevisionId } from "../types/revision";
 
 const revisions: Revision[] = [
   {
-    id: 1,
+    id: 1 as RevisionId,
     revisionNo: 1,
     validFrom: "2026-01-01",
     validUntil: "2026-06-30",
   },
   {
-    id: 2,
+    id: 2 as RevisionId,
     revisionNo: 2,
     validFrom: "2026-07-01",
     validUntil: null,
